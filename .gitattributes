@@ -1,0 +1,2 @@
+# Os scripts têm de ficar com fins de linha do Linux, mesmo no Windows.
+* text=auto eol=lf

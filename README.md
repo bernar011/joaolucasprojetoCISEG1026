@@ -11,6 +11,7 @@ A project to host a website at home, on a server running Apache, PHP and MariaDB
 ```text
 ├── README.md               this file
 ├── .gitignore              what stays out of GitHub
+├── .gitattributes          keeps Linux line endings
 ├── scripts/
 │   ├── web/                Apache and PHP
 │   ├── base-de-dados/      MariaDB (database)
