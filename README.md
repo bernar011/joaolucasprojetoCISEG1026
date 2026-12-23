@@ -1,61 +1,61 @@
-# Servidor web em CentOS Stream 10
+# Web server on CentOS Stream 10
 
-Projeto para alojar um site em casa, num servidor com Apache, PHP e MariaDB, instalado, protegido e otimizado com scripts.
+A project to host a website at home, on a server running Apache, PHP and MariaDB that is installed, secured and tuned with scripts.
 
-**Autores:** João Lourenço e Miguel Lucas. ATEC Palmela, Cibersegurança.
+**Authors:** João Lourenço and Miguel Lucas. ATEC Palmela, Cybersecurity.
 
-> **Estado:** estrutura criada. Os scripts estão em desenvolvimento.
+> **Status:** structure in place. The scripts are under development.
 
-## Estrutura
+## Structure
 
 ```text
-├── README.md               este ficheiro
-├── .gitignore              o que não vai para o GitHub
+├── README.md               this file
+├── .gitignore              what stays out of GitHub
 ├── scripts/
-│   ├── web/                Apache e PHP
-│   ├── base-de-dados/      MariaDB
-│   ├── rede/               IP fixo, firewall e router
-│   ├── seguranca/          SELinux, Fail2ban, Mod_security e HTTPS
-│   └── manutencao/         backups, atualizações e monitorização
-├── site/                   páginas do site
-└── capturas/               imagens para o relatório
+│   ├── web/                Apache and PHP
+│   ├── base-de-dados/      MariaDB (database)
+│   ├── rede/               static IP, firewall and router (network)
+│   ├── seguranca/          SELinux, Fail2ban, ModSecurity and HTTPS (security)
+│   └── manutencao/         backups, updates and monitoring (maintenance)
+├── site/                   website pages
+└── capturas/               screenshots for the report
 ```
 
-## O que vai em cada pasta
+## What goes in each folder
 
-| Pasta | Tema | Para que serve |
+| Folder | Topic | Purpose |
 |---|---|---|
-| `scripts/web/` | Servidor web | Instalar os serviços, publicar o site e otimizar o Apache e o PHP |
-| `scripts/base-de-dados/` | Base de dados | Proteger e otimizar o MariaDB |
-| `scripts/rede/` | Rede | Definir o IP fixo, a firewall e o acesso pela Internet |
-| `scripts/seguranca/` | Segurança | Limitar os acessos, bloquear ataques e ativar o HTTPS |
-| `scripts/manutencao/` | Manutenção | Fazer backups, atualizar o sistema e vigiar os logs |
-| `site/` | Site | Guardar as páginas que o Apache mostra |
-| `capturas/` | Relatório | Guardar as imagens que provam que cada passo funciona |
+| `scripts/web/` | Web server | Install the services, publish the site and tune Apache and PHP |
+| `scripts/base-de-dados/` | Database | Secure and tune MariaDB |
+| `scripts/rede/` | Network | Set up the static IP, the firewall and access from the Internet |
+| `scripts/seguranca/` | Security | Restrict access, block attacks and enable HTTPS |
+| `scripts/manutencao/` | Maintenance | Make backups, update the system and monitor the logs |
+| `site/` | Website | Store the pages served by Apache |
+| `capturas/` | Report | Store the screenshots that prove each step works |
 
-## Plano dos scripts
+## Script plan
 
-A **pasta** diz o tema. O **número** diz a ordem em que se corre.
+The **folder** shows the topic. The **number** shows the order in which the scripts run.
 
-| Feito | N.º | Pasta | Objetivo |
+| Done | No. | Folder | Goal |
 |:---:|:---:|---|---|
-| ☐ | 01 | `web/` | Instalar Apache, PHP e MariaDB e publicar o site |
-| ☐ | 02 | `base-de-dados/` | Configuração segura do MariaDB |
-| ☐ | 03 | `rede/` | IP fixo e firewall, com as portas 22, 80 e 443 |
-| ☐ | 04 | `seguranca/` | SELinux, log central e SSH só com chaves |
-| ☐ | 05 | `seguranca/` | Fail2ban, com alertas por email |
-| ☐ | 06 | `seguranca/` | Mod_security com as regras OWASP CRS |
-| ☐ | 07 | `web/` | Otimização do Apache |
-| ☐ | 08 | `base-de-dados/` | Otimização do MariaDB |
-| ☐ | 09 | `web/` | Ajustes do PHP |
-| ☐ | 10 | `manutencao/` | Backup diário e atualizações |
-| ☐ | 11 | `manutencao/` | Hora certa, relatórios e alertas |
+| ☐ | 01 | `web/` | Install Apache, PHP and MariaDB and publish the site |
+| ☐ | 02 | `base-de-dados/` | Secure MariaDB configuration |
+| ☐ | 03 | `rede/` | Static IP and firewall, with ports 22, 80 and 443 |
+| ☐ | 04 | `seguranca/` | SELinux, central log and key-only SSH |
+| ☐ | 05 | `seguranca/` | Fail2ban, with email alerts |
+| ☐ | 06 | `seguranca/` | ModSecurity with the OWASP CRS rules |
+| ☐ | 07 | `web/` | Apache tuning |
+| ☐ | 08 | `base-de-dados/` | MariaDB tuning |
+| ☐ | 09 | `web/` | PHP settings |
+| ☐ | 10 | `manutencao/` | Daily backup and updates |
+| ☐ | 11 | `manutencao/` | Accurate time, reports and alerts |
 
-Na rede com IP público, depois dos anteriores: abrir as portas no router (`rede/`) e ativar o HTTPS (`seguranca/`).
+On the network with a public IP, after the scripts above: open the ports on the router (`rede/`) and enable HTTPS (`seguranca/`).
 
-## Regras de organização
+## Conventions
 
-- **Scripts:** número, tema e extensão, sem espaços nem acentos. Exemplo: `03_firewall.sh`.
-- **Capturas:** o mesmo número do script. Exemplo: `03_firewall.png`.
-- **Passwords e chaves:** nunca se guardam no repositório.
-- **Capturas com dados pessoais:** tapar o IP público e os emails antes de enviar.
+- **Scripts:** number, topic and extension, with no spaces or accents. Example: `03_firewall.sh`.
+- **Screenshots:** same number as the script. Example: `03_firewall.png`.
+- **Passwords and keys:** never stored in this repository.
+- **Screenshots with personal data:** hide the public IP and email addresses before uploading.
