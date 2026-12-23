@@ -1,0 +1,27 @@
+# Passwords e chaves: nunca vão para o GitHub
+.env
+*.key
+*.pem
+id_ed25519*
+chave.pub
+
+# Criados pelos scripts: logs e backups
+*.log
+*.sql
+*.tar.gz
+
+# Guia pessoal, com dados do PC e da rede de casa
+guia-*.pdf
+
+# Ficheiros grandes: máquinas virtuais, imagens de disco e zips
+*.iso
+*.vmdk
+*.vmem
+*.zip
+
+# Criados pelo sistema e pelos editores
+__pycache__/
+.vscode/
+Thumbs.db
+desktop.ini
+.DS_Store
